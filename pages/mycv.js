@@ -1,16 +1,7 @@
-const mycv = () => {
-  // Jumbotron pic, name, quote
-
-  // sidepanels header, contentJSON
-  //   where content JSON takes in array of obj, between objs there will be a gap, and each obj has text and header specified
-
-  //
-  console.log("IN MY CV");
+export default function MyCv() {
   return (
-    <div>
+    <article className="blogPost">
       <h1>Nothing here yet =)</h1>
-    </div>
+    </article>
   );
-};
-
-export default mycv;
+}

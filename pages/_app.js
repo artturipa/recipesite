@@ -1,23 +1,15 @@
-import Header from "../components/Header";
-import "@styles/globals.css";
+import Header from "@components/Header";
 import Footer from "@components/Footer";
+import "@styles/globals.css";
 
-function Application({ Component, pageProps }) {
-  console.log("NOW IN _app.js");
-  const showHeaderContent = pageProps.showHeaderContent ? true : false;
+export default function Application({ Component, pageProps }) {
   return (
     <>
-      <Header showHeaderContent={showHeaderContent} />
-      <main className="container">
-        <div className="main">
-          <Component {...pageProps} />
-        </div>
-        {/* <Footer /> */}
+      <Header showHeaderContent={Boolean(pageProps.showHeaderContent)} />
+      <main>
+        <Component {...pageProps} />
       </main>
+      <Footer />
     </>
   );
 }
-
-export default Application;
-
-import "@styles/global-late-loading.css";

@@ -3,7 +3,8 @@
   "version": "0.5.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_OPTIONS=--openssl-legacy-provider next dev",
+    "preview": "RECIPES_DIR=../recipes npm run dev",
     "build": "next build",
     "export": "next export"
   },

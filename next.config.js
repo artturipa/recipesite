@@ -1,5 +1,5 @@
 module.exports = {
   images: {
-    domains: ["source.unsplash.com", "raw.githubusercontent.com"],
+    domains: ["raw.githubusercontent.com", "images.unsplash.com"],
   },
 };

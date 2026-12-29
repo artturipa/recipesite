@@ -31,3 +31,6 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# Images copied from RECIPES_DIR for local preview
+/public/_local/
