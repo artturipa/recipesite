@@ -7,7 +7,7 @@ const recipes = fs
   .filter((file) => file.endsWith(".html"))
   .map((file) => `/blog/${encodeURIComponent(file.slice(0, -5))}`)
   .sort();
-const urls = ["/", ...recipes].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
+const urls = ["/", ...recipes, "/tietosuoja"].map((path) => `  <url><loc>${SITE_URL}${path}</loc></url>`);
 
 fs.writeFileSync(
   "out/sitemap.xml",

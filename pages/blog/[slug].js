@@ -1,4 +1,5 @@
 import CategoryTags from "@components/CategoryTags";
+import Comments from "@components/Comments";
 import CookingMode from "@components/CookingMode";
 import CoverImage from "@components/CoverImage";
 import RecipeText from "@components/RecipeText";
@@ -44,6 +45,8 @@ export default function RecipePage({ recipe, seo }) {
       <div className="postMarkdown">
         <RecipeText content={recipe.content} />
       </div>
+
+      <Comments slug={recipe.slug} key={`comments-${recipe.slug}`} />
     </article>
   );
 }
