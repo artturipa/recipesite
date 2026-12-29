@@ -2,6 +2,7 @@ import { useState } from "react";
 import Card from "@components/Card";
 import Seo from "@components/Seo";
 import { getRecipes } from "lib/recipes";
+import { SITE_NAME, SITE_URL } from "lib/site";
 
 export default function Home({ recipes }) {
   const [query, setQuery] = useState("");
@@ -20,8 +21,15 @@ export default function Home({ recipes }) {
   return (
     <div className="indexPage">
       <Seo
-        title="Ruokavinkit / T&A"
-        description="Tatjan ja Artturin herkkuruuat: helppoja reseptejä arkeen ja juhlaan."
+        title={`${SITE_NAME} – helppoja reseptejä arkeen`}
+        description="Tatjan ja Artturin herkkuruuat: helppoja reseptejä arkeen ja juhlaan. Pastaa, kanaa, kasvisruokaa ja leivonnaisia selkeillä ohjeilla."
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          inLanguage: "fi",
+        }}
         path="/"
       />
 
