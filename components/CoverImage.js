@@ -1,12 +1,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import { placeholderFor } from "lib/format";
-import { imageLoader } from "lib/image-loader";
-
-const OPTIMIZED = /^(\/(?!images\/)|https:\/\/(raw\.githubusercontent|images\.unsplash)\.com\/)/;
+import { canOptimize } from "lib/image-loader";
 
 // Recipe cover. Falls back to an illustration if there is no photo or it fails to load.
-export default function CoverImage({ recipe, sizes, priority }) {
+export default function CoverImage({ recipe, sizes, preload, alt = "" }) {
   const [failed, setFailed] = useState(false);
   const placeholder = placeholderFor(recipe.title);
   const src = recipe.cover && !failed ? recipe.cover : placeholder;
@@ -15,13 +13,12 @@ export default function CoverImage({ recipe, sizes, priority }) {
     <Image
       key={src}
       src={src}
-      loader={imageLoader}
-      alt=""
-      layout="fill"
-      objectFit="cover"
+      alt={alt}
+      fill
+      style={{ objectFit: "cover" }}
       sizes={sizes}
-      priority={priority}
-      unoptimized={!OPTIMIZED.test(src)}
+      preload={preload}
+      unoptimized={!canOptimize(src)}
       onError={() => setFailed(true)}
     />
   );

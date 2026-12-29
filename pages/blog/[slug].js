@@ -1,30 +1,22 @@
-import { createElement } from "react";
-import Markdown from "marked-react";
 import CategoryTags from "@components/CategoryTags";
+import CookingMode from "@components/CookingMode";
 import CoverImage from "@components/CoverImage";
+import RecipeText from "@components/RecipeText";
 import Seo from "@components/Seo";
 import { getRecipes } from "lib/recipes";
-import { formatDate } from "lib/format";
+import { formatDate, placeholderFor } from "lib/format";
+import imageLoader, { canOptimize } from "lib/image-loader";
+import { metaDescription, readContent, toJsonLd } from "lib/recipe-data";
+import { SITE_NAME, SITE_URL } from "lib/site";
 
-const renderer = {
-  // The recipe title is the only h1 on the page, so headings in the text go one level down.
-  heading(children, level) {
-    return createElement(
-      `h${Math.min(level + 1, 6)}`,
-      { key: this.elementId },
-      children
-    );
-  },
-};
-
-export default function RecipePage({ recipe }) {
+export default function RecipePage({ recipe, seo }) {
   return (
     <article className="blogPost">
       <Seo
-        title={`${recipe.title} | Ruokavinkit / T&A`}
-        description={recipe.description}
+        title={`${recipe.title} – resepti | ${SITE_NAME}`}
         path={`/blog/${encodeURIComponent(recipe.slug)}`}
-        image={recipe.cover}
+        type="article"
+        {...seo}
       />
       <CategoryTags categories={recipe.categories} big />
       <h1 className="postTitle">{recipe.title}</h1>
@@ -41,13 +33,16 @@ export default function RecipePage({ recipe }) {
       <div className="img">
         <CoverImage
           recipe={recipe}
+          alt={recipe.title}
           sizes="(max-width: 1000px) 100vw, 900px"
-          priority
+          preload
         />
       </div>
 
+      <CookingMode recipe={recipe} key={recipe.slug} />
+
       <div className="postMarkdown">
-        <Markdown renderer={renderer}>{recipe.content}</Markdown>
+        <RecipeText content={recipe.content} />
       </div>
     </article>
   );
@@ -61,7 +56,24 @@ export async function getStaticPaths() {
   };
 }
 
+// Search engines and messaging apps need a full address and do not show SVG images.
+function shareImage(recipe) {
+  const { cover } = recipe;
+  if (!cover) return SITE_URL + placeholderFor(recipe.title).replace(/svg$/, "jpg");
+  return canOptimize(cover) && process.env.USE_NETLIFY_IMAGES
+    ? SITE_URL + imageLoader({ src: cover, width: 1200 })
+    : cover;
+}
+
 export async function getStaticProps({ params: { slug } }) {
   const recipe = (await getRecipes()).find((r) => r.slug === slug);
-  return recipe ? { props: { recipe } } : { notFound: true };
+  if (!recipe) return { notFound: true };
+
+  const parts = readContent(recipe.content);
+  if (!parts.ingredients.length || !parts.steps.length)
+    console.warn(`[recipes] ${slug}: no ingredients or steps found for search engines`);
+  const description = metaDescription(recipe, parts);
+  const image = shareImage(recipe);
+  const jsonLd = toJsonLd(recipe, parts, { description, image });
+  return { props: { recipe, seo: { description, image, jsonLd } } };
 }
