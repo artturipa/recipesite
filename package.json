@@ -5,11 +5,14 @@
   "scripts": {
     "dev": "next dev",
     "preview": "RECIPES_DIR=../recipes next dev",
-    "build": "next build && node scripts/sitemap.mjs"
+    "build": "next build && node scripts/sitemap.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^6.0.1",
+    "@netlify/blobs": "^11.1.15",
     "axios": "^1.23.0",
+    "jose": "^6.3.1",
     "marked": "^17.0.6",
     "marked-react": "^4.0.1",
     "next": "^16.5.3",
