@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { placeholderFor } from "lib/format";
+import { imageLoader } from "lib/image-loader";
 
 const OPTIMIZED = /^(\/(?!images\/)|https:\/\/(raw\.githubusercontent|images\.unsplash)\.com\/)/;
 
@@ -14,6 +15,7 @@ export default function CoverImage({ recipe, sizes, priority }) {
     <Image
       key={src}
       src={src}
+      loader={imageLoader}
       alt=""
       layout="fill"
       objectFit="cover"
