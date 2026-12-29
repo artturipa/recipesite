@@ -7,9 +7,7 @@ export default function NotFound() {
       <Seo title="Sivua ei löytynyt" description="Sivua ei löytynyt" path="/" />
       <h1>Tätä ruokaa ei löytynyt listalta</h1>
       <p>
-        <Link href="/">
-          <a>Katso kaikki reseptit</a>
-        </Link>
+        <Link href="/">Katso kaikki reseptit</Link>
       </p>
     </article>
   );

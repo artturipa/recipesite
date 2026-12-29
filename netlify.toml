@@ -1,19 +1,14 @@
 [build]
   command = "npm run build"
-  publish = ".next"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The site is a static export, so the Next.js runtime of Netlify is not needed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 [images]
   remote_images = [
     "https://raw\\.githubusercontent\\.com/artturipa/recipes/.*",
     "https://images\\.unsplash\\.com/.*"
   ]
-
-# Every recipe is a static page, so an unknown address is always a 404. Without this rule the
-# request goes to the server function of the old Next.js plugin, which does not run on Node 24.
-[[redirects]]
-  from = "/blog/*"
-  to = "/404.html"
-  status = 404
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"

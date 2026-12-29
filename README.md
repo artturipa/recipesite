@@ -13,7 +13,8 @@ npm run dev       # recipes from GitHub
 Open http://localhost:3000. With `npm run preview`, reload the page to see an edited recipe.
 
 - `GITHUB_API_KEY` is optional locally. It raises the GitHub API rate limit.
-- Next.js 12.0.1 needs `NODE_OPTIONS=--openssl-legacy-provider` on Node 17 and later. The scripts above set it. For a production build run `NODE_OPTIONS=--openssl-legacy-provider npm run build`.
+- `npm run build` writes the finished site to `out/` as static files. There is no server code.
+- Netlify Image CDN resizes the images on the live site. Locally the original images are used.
 
 ## Structure
 

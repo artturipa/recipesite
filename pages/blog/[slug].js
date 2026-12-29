@@ -42,7 +42,7 @@ export default function RecipePage({ recipe }) {
         <CoverImage
           recipe={recipe}
           sizes="(max-width: 1000px) 100vw, 900px"
-          priority
+          preload
         />
       </div>
 

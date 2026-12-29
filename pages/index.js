@@ -49,7 +49,7 @@ export default function Home({ recipes }) {
 
       <div className="postsContainer">
         {visible.map((recipe, i) => (
-          <Card recipe={recipe} key={recipe.slug} priority={i === 0} />
+          <Card recipe={recipe} key={recipe.slug} preload={i === 0} />
         ))}
       </div>
       <p className="noResults" role="status">

@@ -1,21 +1,17 @@
 {
-  "name": "next-netlify-starter",
-  "version": "0.5.0",
+  "name": "lihaajaperunaa",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "NODE_OPTIONS=--openssl-legacy-provider next dev",
-    "preview": "RECIPES_DIR=../recipes npm run dev",
-    "build": "next build",
-    "export": "next export"
+    "dev": "next dev",
+    "preview": "RECIPES_DIR=../recipes next dev",
+    "build": "next build"
   },
   "dependencies": {
-    "axios": "^0.25.0",
-    "marked-react": "^1.0.2",
-    "next": "^12.0.1",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2"
-  },
-  "devDependencies": {
-    "@netlify/plugin-nextjs": "^4.0.0-beta.4"
+    "axios": "^1.23.0",
+    "marked-react": "^4.0.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
