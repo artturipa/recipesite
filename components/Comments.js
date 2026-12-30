@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { COMMENT_QUESTION } from "lib/site";
 
@@ -93,9 +92,7 @@ export default function Comments({ slug }) {
         <p role="status" className={message?.error ? "formError" : undefined}>
           {message?.text}
         </p>
-        <p className="formNote">
-          Nimi ja kommentti näkyvät heti kaikille. <Link href="/tietosuoja">Tietosuoja</Link>
-        </p>
+        <p className="formNote">Nimi ja kommentti näkyvät heti kaikille.</p>
       </form>
     </section>
   );

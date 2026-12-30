@@ -1,12 +1,12 @@
 import Seo from "@components/Seo";
-import { AUTHORS, SITE_NAME } from "lib/site";
+import { SITE_NAME } from "lib/site";
 
 export default function Privacy() {
   return (
     <article className="blogPost textPage">
       <Seo title={`Tietosuoja | ${SITE_NAME}`} path="/tietosuoja" />
       <h1>Tietosuoja</h1>
-      <p>Tätä perheblogia ylläpitävät {AUTHORS.join(" ja ")}.</p>
+      <p>Tätä perheblogia ylläpitävät Artturi ja Tatja.</p>
 
       <h2>Kävijätilasto</h2>
       <p>
